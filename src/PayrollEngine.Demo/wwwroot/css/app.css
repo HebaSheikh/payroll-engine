@@ -1,0 +1,455 @@
+:root {
+    --ink: #16222c;
+    --ink-soft: #5b6b78;
+    --line: #e2e7ec;
+    --surface: #ffffff;
+    --bg: #f5f7f9;
+    --accent: #0f6b4f;
+    --accent-soft: #e7f2ed;
+    --negative: #a4382b;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--accent-soft);
+    color: #0b4c39;
+    padding: 0.1em 0.35em;
+    border-radius: 5px;
+}
+
+a {
+    color: var(--accent);
+}
+
+.shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* header ------------------------------------------------------------------ */
+
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-text small {
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 7px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.nav-link.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+/* page -------------------------------------------------------------------- */
+
+.page {
+    flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+}
+
+/* Blazor moves focus to the page heading on navigation; the browser ring on a heading is noise. */
+h1:focus,
+h1:focus-visible {
+    outline: none;
+}
+
+h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 8px;
+}
+
+.lede {
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    margin: 0 0 20px;
+    max-width: 62ch;
+}
+
+.hero {
+    margin-bottom: 26px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #0c5740;
+}
+
+.button.ghost {
+    background: transparent;
+    color: var(--accent);
+}
+
+.button.ghost:hover {
+    background: var(--accent-soft);
+}
+
+/* cards ------------------------------------------------------------------- */
+
+.cards {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+.cards .card {
+    margin-bottom: 0;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.prose .steps {
+    margin: 0 0 12px;
+    padding-left: 20px;
+}
+
+.prose .steps li {
+    margin-bottom: 8px;
+}
+
+.hint {
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* layout for the two-column pages ----------------------------------------- */
+
+.grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+    align-items: start;
+}
+
+/* forms ------------------------------------------------------------------- */
+
+.field {
+    display: block;
+    margin-bottom: 16px;
+}
+
+.field > span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+}
+
+.field strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+select,
+textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+textarea {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+/* facts and tables -------------------------------------------------------- */
+
+.facts {
+    margin: 0 0 18px;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.facts div {
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+}
+
+.facts div.wide {
+    grid-column: 1 / -1;
+}
+
+.facts dt {
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.facts dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lines th,
+.lines td {
+    padding: 8px 0;
+    text-align: left;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+}
+
+.lines td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.lines .negative {
+    color: var(--negative);
+}
+
+.lines .subtotal th,
+.lines .subtotal td {
+    font-weight: 700;
+    border-bottom: 1px solid var(--ink);
+}
+
+.lines .total th,
+.lines .total td {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom: none;
+    padding-top: 12px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data th,
+.data td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.data thead th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+}
+
+.data td small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 11px;
+}
+
+.data .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.data .strong {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.errors {
+    margin: 12px 0 0;
+    padding: 10px 10px 10px 28px;
+    background: #fdf1ef;
+    border: 1px solid #f3d3cd;
+    border-radius: 10px;
+    color: var(--negative);
+    font-size: 13px;
+}
+
+/* footer ------------------------------------------------------------------ */
+
+.footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 18px 20px 26px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.footer p {
+    margin: 0 0 6px;
+}
+
+/* boot and errors --------------------------------------------------------- */
+
+.boot {
+    display: grid;
+    place-items: center;
+    min-height: 60vh;
+    color: var(--ink-soft);
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 18px;
+    background: #fdf1ef;
+    border-top: 1px solid #f3d3cd;
+    color: var(--negative);
+    font-size: 14px;
+}
+
+#blazor-error-ui .reload {
+    margin-left: 10px;
+}
+
+/* wider screens ----------------------------------------------------------- */
+
+@media (min-width: 760px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

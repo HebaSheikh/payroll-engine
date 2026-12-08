@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+
+<div class="shell">
+    <header class="topbar">
+        <a class="brand" href="">
+            <span class="brand-mark">PE</span>
+            <span class="brand-text">
+                <strong>PayrollEngine</strong>
+                <small>Egyptian payroll rules, in C#</small>
+            </span>
+        </a>
+        <NavMenu />
+    </header>
+
+    <main class="page">
+        @Body
+    </main>
+
+    <footer class="footer">
+        <p>Portfolio demo. Every employee, salary and attendance figure is fictional sample data, and the tax and insurance rates are illustrative placeholders.</p>
+        <p><a href="https://github.com/HebaSheikh/payroll-engine" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+    </footer>
+</div>

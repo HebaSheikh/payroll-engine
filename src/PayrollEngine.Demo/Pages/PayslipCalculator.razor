@@ -1,0 +1,88 @@
+@page "/calculator"
+@inject PayrollCalculator Payroll
+
+<PageTitle>Payslip calculator — PayrollEngine</PageTitle>
+
+<h1>Payslip calculator</h1>
+<p class="lede">
+    Pick an employee, then move the sliders. Every line below is produced by
+    <code>PayrollCalculator.Calculate</code>, running in this browser tab.
+</p>
+
+<div class="grid">
+    <section class="card">
+        <label class="field">
+            <span>Employee</span>
+            <select @bind="_employeeId">
+                @foreach (var employee in SampleData.Employees)
+                {
+                    <option value="@employee.Id">@employee.FullName · @employee.JobTitle</option>
+                }
+            </select>
+        </label>
+
+        <dl class="facts">
+            <div><dt>Department</dt><dd>@Employee.Department</dd></div>
+            <div><dt>Basic salary</dt><dd>@Money(Employee.BasicSalary)</dd></div>
+            <div><dt>Allowances</dt><dd>@Money(Employee.HousingAllowance + Employee.TransportAllowance)</dd></div>
+            <div><dt>Hourly rate</dt><dd>@Money(Payroll.HourlyRate(Employee.BasicSalary))</dd></div>
+        </dl>
+
+        <label class="field">
+            <span>Overtime hours <strong>@_overtimeHours</strong></span>
+            <input type="range" min="0" max="60" step="1" @bind="_overtimeHours" @bind:event="oninput" />
+        </label>
+        <label class="field">
+            <span>Unpaid absence days <strong>@_unpaidAbsenceDays</strong></span>
+            <input type="range" min="0" max="15" step="1" @bind="_unpaidAbsenceDays" @bind:event="oninput" />
+        </label>
+        <label class="field">
+            <span>Late minutes <strong>@_lateMinutes</strong></span>
+            <input type="range" min="0" max="600" step="15" @bind="_lateMinutes" @bind:event="oninput" />
+        </label>
+    </section>
+
+    <section class="card payslip">
+        <h2>@Employee.FullName</h2>
+        <p class="hint">@Employee.JobTitle · @Employee.Department · @Employee.Id</p>
+
+        <table class="lines">
+            <tbody>
+                <tr><th>Basic salary</th><td>@Money(_payslip.BasicSalary)</td></tr>
+                <tr><th>Allowances</th><td>@Money(_payslip.Allowances)</td></tr>
+                <tr><th>Overtime</th><td>@Money(_payslip.OvertimePay)</td></tr>
+                <tr><th>Absence</th><td class="negative">@Deduction(_payslip.AbsenceDeduction)</td></tr>
+                <tr><th>Lateness</th><td class="negative">@Deduction(_payslip.LatenessDeduction)</td></tr>
+                <tr class="subtotal"><th>Gross pay</th><td>@Money(_payslip.GrossPay)</td></tr>
+                <tr><th>Social insurance (@(Payroll.Rules.EmployeeInsuranceRate * 100m)%)</th><td class="negative">@Deduction(_payslip.EmployeeInsurance)</td></tr>
+                <tr><th>Income tax</th><td class="negative">@Deduction(_payslip.IncomeTax)</td></tr>
+                <tr class="total"><th>Net pay</th><td>@Money(_payslip.NetPay)</td></tr>
+            </tbody>
+        </table>
+
+        <p class="hint">
+            Employer cost this month: <strong>@Money(_payslip.EmployerCost)</strong>
+            — gross pay plus the employer's insurance share of @Money(_payslip.EmployerInsurance).
+        </p>
+    </section>
+</div>
+
+@code {
+    private string _employeeId = SampleData.Employees[0].Id;
+    private int _overtimeHours;
+    private int _unpaidAbsenceDays;
+    private int _lateMinutes;
+
+    private Employee Employee => SampleData.Employees.First(employee => employee.Id == _employeeId);
+
+    private Payslip _payslip => Payroll.Calculate(
+        Employee,
+        AttendanceSummary.Of(_overtimeHours, _unpaidAbsenceDays, _lateMinutes));
+
+    private static string Money(decimal value) =>
+        value.ToString("N2", CultureInfo.InvariantCulture) + " EGP";
+
+    /// <summary>A deduction line reads "0.00 EGP" when there is nothing to deduct, never "-0.00 EGP".</summary>
+    private static string Deduction(decimal value) =>
+        value == 0m ? Money(0m) : "-" + Money(value);
+}

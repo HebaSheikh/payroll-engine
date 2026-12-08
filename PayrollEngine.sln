@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1F6732A1-D2BC-457E-97B1-A2ABA4AA9792}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollEngine.Domain", "src\PayrollEngine.Domain\PayrollEngine.Domain.csproj", "{05E507C1-71E9-4B05-AC16-23EAC2ABEEDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollEngine.Application", "src\PayrollEngine.Application\PayrollEngine.Application.csproj", "{7CC5A5D3-B9A7-498D-A341-6793F7C56AD9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollEngine.Api", "src\PayrollEngine.Api\PayrollEngine.Api.csproj", "{4D3A1829-F1DE-46F0-BB78-A860B960F9C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollEngine.Demo", "src\PayrollEngine.Demo\PayrollEngine.Demo.csproj", "{ED85E055-507D-4BBA-90B7-954B999C1D36}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0155B2AF-314C-49C3-A119-2DFF36CC8C01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollEngine.Tests", "tests\PayrollEngine.Tests\PayrollEngine.Tests.csproj", "{3FF6A967-35C8-4E2D-9F2E-F877DA4BC9C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollEngine.Data", "src\PayrollEngine.Data\PayrollEngine.Data.csproj", "{E39A3BB0-7844-4152-934A-7F02F71DFC25}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{05E507C1-71E9-4B05-AC16-23EAC2ABEEDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05E507C1-71E9-4B05-AC16-23EAC2ABEEDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05E507C1-71E9-4B05-AC16-23EAC2ABEEDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05E507C1-71E9-4B05-AC16-23EAC2ABEEDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7CC5A5D3-B9A7-498D-A341-6793F7C56AD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CC5A5D3-B9A7-498D-A341-6793F7C56AD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CC5A5D3-B9A7-498D-A341-6793F7C56AD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CC5A5D3-B9A7-498D-A341-6793F7C56AD9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D3A1829-F1DE-46F0-BB78-A860B960F9C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D3A1829-F1DE-46F0-BB78-A860B960F9C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D3A1829-F1DE-46F0-BB78-A860B960F9C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D3A1829-F1DE-46F0-BB78-A860B960F9C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED85E055-507D-4BBA-90B7-954B999C1D36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED85E055-507D-4BBA-90B7-954B999C1D36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED85E055-507D-4BBA-90B7-954B999C1D36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED85E055-507D-4BBA-90B7-954B999C1D36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3FF6A967-35C8-4E2D-9F2E-F877DA4BC9C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3FF6A967-35C8-4E2D-9F2E-F877DA4BC9C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3FF6A967-35C8-4E2D-9F2E-F877DA4BC9C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3FF6A967-35C8-4E2D-9F2E-F877DA4BC9C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E39A3BB0-7844-4152-934A-7F02F71DFC25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E39A3BB0-7844-4152-934A-7F02F71DFC25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E39A3BB0-7844-4152-934A-7F02F71DFC25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E39A3BB0-7844-4152-934A-7F02F71DFC25}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{05E507C1-71E9-4B05-AC16-23EAC2ABEEDE} = {1F6732A1-D2BC-457E-97B1-A2ABA4AA9792}
+		{7CC5A5D3-B9A7-498D-A341-6793F7C56AD9} = {1F6732A1-D2BC-457E-97B1-A2ABA4AA9792}
+		{4D3A1829-F1DE-46F0-BB78-A860B960F9C3} = {1F6732A1-D2BC-457E-97B1-A2ABA4AA9792}
+		{ED85E055-507D-4BBA-90B7-954B999C1D36} = {1F6732A1-D2BC-457E-97B1-A2ABA4AA9792}
+		{3FF6A967-35C8-4E2D-9F2E-F877DA4BC9C3} = {0155B2AF-314C-49C3-A119-2DFF36CC8C01}
+		{E39A3BB0-7844-4152-934A-7F02F71DFC25} = {1F6732A1-D2BC-457E-97B1-A2ABA4AA9792}
+	EndGlobalSection
+EndGlobal

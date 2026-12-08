@@ -1,0 +1,127 @@
+@page "/payroll-run"
+@inject PayrollRunService Runs
+@inject IJSRuntime JS
+
+<PageTitle>Payroll run — PayrollEngine</PageTitle>
+
+<h1>Payroll run</h1>
+<p class="lede">
+    The box below is the attendance sheet in the shape time-keeping exports. Edit a row, run the
+    month, and every employee is paired with their row and calculated.
+</p>
+
+<div class="grid">
+    <section class="card">
+        <label class="field">
+            <span>Attendance sheet — @SampleData.Period</span>
+            <textarea rows="10" spellcheck="false" @bind="_csv" @bind:event="oninput"></textarea>
+        </label>
+        <button class="button" @onclick="Run">Run payroll</button>
+
+        @if (_errors.Count > 0)
+        {
+            <ul class="errors">
+                @foreach (var error in _errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="card">
+        <h2>Month totals</h2>
+        <dl class="facts">
+            <div><dt>Employees</dt><dd>@_run.HeadCount</dd></div>
+            <div><dt>Gross pay</dt><dd>@Money(_run.TotalGross)</dd></div>
+            <div><dt>Net pay</dt><dd>@Money(_run.TotalNet)</dd></div>
+            <div><dt>Income tax</dt><dd>@Money(_run.TotalIncomeTax)</dd></div>
+            <div><dt>Employee insurance</dt><dd>@Money(_run.TotalEmployeeInsurance)</dd></div>
+            <div><dt>Employer insurance</dt><dd>@Money(_run.TotalEmployerInsurance)</dd></div>
+            <div class="wide"><dt>Total cost to the employer</dt><dd>@Money(_run.TotalEmployerCost)</dd></div>
+        </dl>
+        <p class="hint">Rows that cannot be read are listed beside the sheet and skipped; the rest of the month still runs.</p>
+    </section>
+</div>
+
+<section class="card">
+    <h2>Take the month away</h2>
+    <p class="hint">
+        Both files are built here in the browser by the same C# code the API uses: a workbook with
+        every line and a totals row, and a printable report for the file. Nothing is uploaded.
+    </p>
+    <div class="actions">
+        <button class="button ghost" @onclick="DownloadXlsx">Excel workbook (.xlsx)</button>
+        <button class="button ghost" @onclick="DownloadPdf">PDF report</button>
+    </div>
+    @if (!string.IsNullOrEmpty(_saved))
+    {
+        <p class="hint">@_saved</p>
+    }
+</section>
+
+<section class="card">
+    <h2>Payslips</h2>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th class="num">Gross</th>
+                    <th class="num">Insurance</th>
+                    <th class="num">Tax</th>
+                    <th class="num">Net</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var slip in _run.Payslips)
+                {
+                    <tr>
+                        <td>@slip.FullName<small>@slip.EmployeeId</small></td>
+                        <td>@slip.Department</td>
+                        <td class="num">@Money(slip.GrossPay)</td>
+                        <td class="num">@Money(slip.EmployeeInsurance)</td>
+                        <td class="num">@Money(slip.IncomeTax)</td>
+                        <td class="num strong">@Money(slip.NetPay)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code {
+    private string _csv = SampleData.AttendanceCsv;
+    private PayrollRun _run = new(SampleData.Period, Array.Empty<Payslip>());
+    private List<string> _errors = new();
+    private string _saved = string.Empty;
+
+    protected override void OnInitialized() => Run();
+
+    private void Run()
+    {
+        var import = AttendanceCsvParser.Parse(_csv);
+        _errors = import.Errors.ToList();
+        _run = Runs.Run(SampleData.Period, SampleData.Employees, import.Attendance);
+    }
+
+    private Task DownloadXlsx() => Save(
+        PayrollXlsxWriter.Write(_run),
+        PayrollXlsxWriter.ContentType,
+        PayrollXlsxWriter.FileName(_run));
+
+    private Task DownloadPdf() => Save(
+        PayrollPdfWriter.Write(_run),
+        PayrollPdfWriter.ContentType,
+        PayrollPdfWriter.FileName(_run));
+
+    private async Task Save(byte[] bytes, string contentType, string fileName)
+    {
+        await JS.InvokeVoidAsync("payrollDownload.save", fileName, contentType, Convert.ToBase64String(bytes));
+        _saved = $"Saved {fileName} - {bytes.Length / 1024.0:0.#} KB.";
+    }
+
+    private static string Money(decimal value) =>
+        value.ToString("N2", CultureInfo.InvariantCulture) + " EGP";
+}

@@ -1,0 +1,58 @@
+@page "/"
+
+<PageTitle>PayrollEngine — Egyptian payroll rules in C#</PageTitle>
+
+<section class="hero">
+    <p class="eyebrow">.NET 8 · C# · WebAssembly</p>
+    <h1>Payroll, calculated in code you can read.</h1>
+    <p class="lede">
+        PayrollEngine turns a monthly contract and an attendance sheet into a payslip: overtime, unpaid
+        absence, lateness, social insurance and progressive income tax, line by line, in piastres.
+        The engine is a plain C# class with no database and no framework, so every rule is small enough
+        to test and to check by hand.
+    </p>
+    <div class="actions">
+        <a class="button" href="calculator">Try the payslip calculator</a>
+        <a class="button ghost" href="payroll-run">Run a whole payroll</a>
+    </div>
+</section>
+
+<section class="cards">
+    <article class="card">
+        <h2>Pure calculation</h2>
+        <p>No database, no clock, no file system. <code>PayrollCalculator</code> takes an employee, an attendance summary and a ruleset, and returns a payslip.</p>
+    </article>
+    <article class="card">
+        <h2>Rules are data</h2>
+        <p>Insurance rates, the insured ceiling and the tax bands live in <code>PayrollRules</code>. Change the ruleset and the same engine produces a different payroll, with no code change.</p>
+    </article>
+    <article class="card">
+        <h2>Runs in your browser</h2>
+        <p>This page is the real engine compiled to WebAssembly. No server, no sign-in: the numbers you see are computed in this tab.</p>
+    </article>
+</section>
+
+<section class="card prose">
+    <h2>What one payslip goes through</h2>
+    <ol class="steps">
+        <li><strong>Gross pay</strong> — basic salary plus allowances, plus overtime at the hourly rate times the multiplier, minus absence days at one thirtieth of basic and minus late minutes at the minute rate.</li>
+        <li><strong>Social insurance</strong> — the gross figure clamped between the floor and the ceiling, multiplied by the employee share. The employer share is reported separately and never deducted from pay.</li>
+        <li><strong>Income tax</strong> — taxable pay is annualised, the personal exemption is removed, and each band is charged only on the part of income that falls inside it. The annual tax is divided back into a monthly figure.</li>
+        <li><strong>Net pay</strong> — gross pay minus the employee's insurance share minus income tax.</li>
+    </ol>
+    <p class="hint">
+        The rates shipped with this repository are illustrative placeholders, not a statement of current
+        Egyptian law. Confirm them with a payroll accountant for the period you are running.
+    </p>
+</section>
+
+<section class="card prose">
+    <h2>How the solution is put together</h2>
+    <ul class="steps">
+        <li><code>PayrollEngine.Domain</code> — the employee, the attendance summary, the rules, the payslip and the calculator. No dependencies.</li>
+        <li><code>PayrollEngine.Application</code> — runs a payroll period, reads the attendance sheet, and holds the fictional sample staff.</li>
+        <li><code>PayrollEngine.Api</code> — a minimal ASP.NET Core API over the same engine.</li>
+        <li><code>PayrollEngine.Demo</code> — this Blazor WebAssembly page.</li>
+        <li><code>PayrollEngine.Tests</code> — xUnit tests, one per rule, written so an accountant can read them.</li>
+    </ul>
+</section>

@@ -1,0 +1,66 @@
+@PayrollEngine.Api_HostAddress = http://localhost:5080
+
+GET {{PayrollEngine.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+GET {{PayrollEngine.Api_HostAddress}}/api/rules
+Accept: application/json
+
+###
+
+GET {{PayrollEngine.Api_HostAddress}}/api/employees
+Accept: application/json
+
+###
+
+POST {{PayrollEngine.Api_HostAddress}}/api/payroll/calculate
+Content-Type: application/json
+
+{
+  "employeeId": "EMP-002",
+  "overtimeHours": 6.5,
+  "unpaidAbsenceDays": 1,
+  "lateMinutes": 60
+}
+
+###
+
+POST {{PayrollEngine.Api_HostAddress}}/api/payroll/run
+Content-Type: application/json
+
+{
+  "period": "2026-12"
+}
+
+###
+
+POST {{PayrollEngine.Api_HostAddress}}/api/runs
+Content-Type: application/json
+
+{
+  "period": "2026-12"
+}
+
+###
+
+GET {{PayrollEngine.Api_HostAddress}}/api/runs
+Accept: application/json
+
+###
+
+GET {{PayrollEngine.Api_HostAddress}}/api/runs/1
+Accept: application/json
+
+###
+
+GET {{PayrollEngine.Api_HostAddress}}/api/runs/1/export.xlsx
+
+###
+
+GET {{PayrollEngine.Api_HostAddress}}/api/runs/1/export.pdf
+
+###
+
+DELETE {{PayrollEngine.Api_HostAddress}}/api/runs/1

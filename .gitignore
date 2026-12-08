@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+
+# The published demo (built by the deploy workflow, never committed)
+docs/
+site/
+build/
+
+# Editors and OS files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+
+# Local settings
+appsettings.Local.json
+*.log
+
+# The local SQLite database (created on first run)
+payroll.db
+payroll.db-shm
+payroll.db-wal
