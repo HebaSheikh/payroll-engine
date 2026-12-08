@@ -14,7 +14,7 @@
     <section class="card">
         <label class="field">
             <span>Attendance sheet — @SampleData.Period</span>
-            <textarea rows="10" spellcheck="false" @bind="_csv" @bind:event="oninput"></textarea>
+            <textarea rows="10" spellcheck="false" wrap="off" @bind="_csv" @bind:event="oninput"></textarea>
         </label>
         <button class="button" @onclick="Run">Run payroll</button>
 

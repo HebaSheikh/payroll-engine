@@ -282,6 +282,8 @@ textarea {
     font-size: 13px;
     line-height: 1.5;
     resize: vertical;
+    overflow-x: auto;
+    white-space: pre;
 }
 
 input[type="range"] {
@@ -451,5 +453,29 @@ table {
 
     .grid {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* phone layout ------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions .button {
+        text-align: center;
+    }
+
+    /* a button that sits alone in a card is easier to hit across the full width */
+    .card .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    textarea {
+        font-size: 12px;
+        padding: 9px 10px;
     }
 }
