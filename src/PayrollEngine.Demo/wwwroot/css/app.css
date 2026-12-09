@@ -1,12 +1,13 @@
 :root {
-    --ink: #16222c;
-    --ink-soft: #5b6b78;
-    --line: #e2e7ec;
-    --surface: #ffffff;
-    --bg: #f5f7f9;
-    --accent: #0f6b4f;
-    --accent-soft: #e7f2ed;
-    --negative: #a4382b;
+    color-scheme: dark;
+    --ink: #dfe5eb;
+    --ink-soft: #93a4b3;
+    --line: #19232b;
+    --surface: #050e16;
+    --bg: #02080f;
+    --accent: #0090ff;
+    --accent-soft: #0b2b45;
+    --negative: #ff7b72;
     --radius: 14px;
 }
 
@@ -23,7 +24,7 @@ body {
 body {
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.55;
     -webkit-text-size-adjust: 100%;
@@ -33,7 +34,7 @@ code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
     background: var(--accent-soft);
-    color: #0b4c39;
+    color: #9ad4ff;
     padding: 0.1em 0.35em;
     border-radius: 5px;
 }
@@ -185,7 +186,7 @@ h2 {
 }
 
 .button:hover {
-    background: #0c5740;
+    background: #0077d4;
 }
 
 .button.ghost {
@@ -271,7 +272,7 @@ textarea {
     width: 100%;
     font: inherit;
     color: var(--ink);
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 10px 12px;
@@ -396,8 +397,8 @@ table {
 .errors {
     margin: 12px 0 0;
     padding: 10px 10px 10px 28px;
-    background: #fdf1ef;
-    border: 1px solid #f3d3cd;
+    background: #2a1416;
+    border: 1px solid #5a2630;
     border-radius: 10px;
     color: var(--negative);
     font-size: 13px;
@@ -482,8 +483,8 @@ table {
     right: 0;
     bottom: 0;
     padding: 14px 18px;
-    background: #fdf1ef;
-    border-top: 1px solid #f3d3cd;
+    background: #2a1416;
+    border-top: 1px solid #5a2630;
     color: var(--negative);
     font-size: 14px;
 }
@@ -526,4 +527,21 @@ table {
         font-size: 12px;
         padding: 9px 10px;
     }
+}
+
+/* Portfolio-aligned type ---------------------------------------------------- */
+h1,
+.brand-text strong {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.brand-text strong {
+    font-size: 1.06rem;
+    letter-spacing: 0.01em;
+}
+
+.brand-mark {
+    border-radius: 8px;
 }
