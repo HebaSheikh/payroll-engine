@@ -16,6 +16,13 @@ contract + attendance  ->  PayrollCalculator  ->  Payslip  ->  PayrollRun  ->  E
                                                           .xlsx workbook, .pdf report
 ```
 
+![The overview page](docs/screenshot-overview.png)
+
+On a phone the calculator and the payslip it produces stack into one column, so nothing has to be
+scrolled sideways:
+
+<img src="docs/screenshot-phone.png" alt="The payslip calculator on a phone, the payslip below the inputs" width="320">
+
 ## What it does
 
 Given an employee (basic salary plus allowances) and one month of attendance (overtime hours,

@@ -7,7 +7,6 @@ obj/
 *.suo
 
 # The published demo (built by the deploy workflow, never committed)
-docs/
 site/
 build/
 
