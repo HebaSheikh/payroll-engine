@@ -1,14 +1,13 @@
 # PayrollEngine
 
-A small, readable payroll engine in C#: it turns a monthly contract and an attendance sheet into
-a payslip — overtime, unpaid absence, lateness, social insurance and progressive income tax,
-line by line, in piastres — then stores the month and hands the accountant an Excel workbook and
-a PDF report.
+**Egyptian payroll, calculated in C#.** A monthly contract and an attendance sheet go in; a payslip comes out, with overtime, unpaid absence, lateness, social insurance and progressive income tax worked out line by line, in piastres.
 
-**Live demo:** https://hebasheikh.github.io/payroll-engine/ — the same C# engine compiled to
-WebAssembly, running in the browser on the fictional sample staff. No server, no sign-in. The
-demo builds the workbook and the PDF in the browser too, so both files can be downloaded without
-anything installed.
+[![Live demo](https://img.shields.io/badge/live_demo-hebasheikh.github.io%2Fpayroll--engine-2563eb?style=flat-square&logo=githubpages&logoColor=white)](https://hebasheikh.github.io/payroll-engine/) [![CI](https://github.com/HebaSheikh/payroll-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HebaSheikh/payroll-engine/actions/workflows/ci.yml) [![Deploy demo](https://github.com/HebaSheikh/payroll-engine/actions/workflows/deploy-demo.yml/badge.svg?branch=main)](https://github.com/HebaSheikh/payroll-engine/actions/workflows/deploy-demo.yml)
+![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white) ![License: MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
+
+[![The overview page](docs/screenshot-overview.png)](https://hebasheikh.github.io/payroll-engine/)
+
+The demo is this same C# engine compiled to WebAssembly, running in the browser on fictional sample staff: no server, no sign-in, and the workbook and the PDF are built in the browser too. The published site and the two files it produces are the real thing, not a mock-up.
 
 ```
 contract + attendance  ->  PayrollCalculator  ->  Payslip  ->  PayrollRun  ->  EF Core (SQLite)
