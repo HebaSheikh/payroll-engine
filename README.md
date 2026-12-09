@@ -2,8 +2,8 @@
 
 **Egyptian payroll, calculated in C#.** A monthly contract and an attendance sheet go in; a payslip comes out, with overtime, unpaid absence, lateness, social insurance and progressive income tax worked out line by line, in piastres.
 
-[![Live demo](https://img.shields.io/badge/live_demo-hebasheikh.github.io%2Fpayroll--engine-2563eb?style=flat-square&logo=githubpages&logoColor=white)](https://hebasheikh.github.io/payroll-engine/) [![CI](https://github.com/HebaSheikh/payroll-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HebaSheikh/payroll-engine/actions/workflows/ci.yml) [![Deploy demo](https://github.com/HebaSheikh/payroll-engine/actions/workflows/deploy-demo.yml/badge.svg?branch=main)](https://github.com/HebaSheikh/payroll-engine/actions/workflows/deploy-demo.yml)
-![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white) ![License: MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
+[![Live demo](https://img.shields.io/badge/live_demo-hebasheikh.github.io%2Fpayroll--engine-0090ff?style=flat-square&logo=githubpages&logoColor=white)](https://hebasheikh.github.io/payroll-engine/) [![CI](https://github.com/HebaSheikh/payroll-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HebaSheikh/payroll-engine/actions/workflows/ci.yml) [![Deploy demo](https://github.com/HebaSheikh/payroll-engine/actions/workflows/deploy-demo.yml/badge.svg?branch=main)](https://github.com/HebaSheikh/payroll-engine/actions/workflows/deploy-demo.yml)
+![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white) ![License: MIT](https://img.shields.io/badge/license-MIT-0090ff?style=flat-square)
 
 [![The overview page](docs/screenshot-overview.png)](https://hebasheikh.github.io/payroll-engine/)
 
