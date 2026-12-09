@@ -35,6 +35,9 @@ jobs:
           mkdir -p site
           if [ -f build/demo/index.html ]; then cp -r build/demo/. site/; else cp -r build/demo/wwwroot/. site/; fi
           sed -i 's|<base href="/" />|<base href="/payroll-engine/" />|' site/index.html
+          # Pages answers an unknown path with 404.html. Serving the app shell there lets a deep
+          # link or a reload on /calculator render that page instead of dropping back to the root.
+          cp site/index.html site/404.html
           touch site/.nojekyll
 
       - uses: actions/configure-pages@v5
