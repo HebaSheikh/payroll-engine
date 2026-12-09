@@ -11,13 +11,11 @@ The demo is this same C# engine compiled to WebAssembly, running in the browser 
 
 ## Both halves, in one repo
 
-| Part | What is in it |
-| --- | --- |
-| **UI** — `src/PayrollEngine.Demo` | Blazor WebAssembly app with three screens: overview, payslip calculator, payroll run. It runs the same engine the API runs, in the browser, over the sample staff. |
-| **API** — `src/PayrollEngine.Api` | Minimal-API endpoints over the same application services: `POST /api/payroll/calculate`, `POST /api/payroll/run`, `GET /api/runs`, `GET /api/runs/{id}`, `GET /api/runs/{id}/export.xlsx`, `GET /api/runs/{id}/export.pdf`, `GET /api/employees`, `GET /api/rules`, `GET /api/health`. |
-| **Data** — `src/PayrollEngine.Data` | EF Core over SQLite: `PayrollRunEntity` and `PayslipEntity`, so a month that has been run is stored with the attendance it was worked out from. |
-| **Domain and application** — `src/PayrollEngine.Domain`, `src/PayrollEngine.Application` | `PayrollCalculator`, the payslip and run models, and the rates as data rather than code (`PayrollRulesJson`). |
-| **Tests** — `tests/PayrollEngine.Tests` | xUnit over the calculation, the rules and the stored run. |
+- **UI — `src/PayrollEngine.Demo`**: Blazor WebAssembly app with three screens: overview, payslip calculator, payroll run. It runs the same engine the API runs, in the browser, over the sample staff.
+- **API — `src/PayrollEngine.Api`**: Minimal-API endpoints over the same application services: `POST /api/payroll/calculate`, `POST /api/payroll/run`, `GET /api/runs`, `GET /api/runs/{id}`, `GET /api/runs/{id}/export.xlsx`, `GET /api/runs/{id}/export.pdf`, `GET /api/employees`, `GET /api/rules`, `GET /api/health`.
+- **Data — `src/PayrollEngine.Data`**: EF Core over SQLite: `PayrollRunEntity` and `PayslipEntity`, so a month that has been run is stored with the attendance it was worked out from.
+- **Domain and application — `src/PayrollEngine.Domain`, `src/PayrollEngine.Application`**: `PayrollCalculator`, the payslip and run models, and the rates as data rather than code (`PayrollRulesJson`).
+- **Tests — `tests/PayrollEngine.Tests`**: xUnit over the calculation, the rules and the stored run.
 
 GitHub Pages can only serve static files, so the demo is the UI half compiled to WebAssembly: the same engine and services, running in the browser. The API is real and runs locally with `dotnet run --project src/PayrollEngine.Api`; it is not hosted anywhere.
 
